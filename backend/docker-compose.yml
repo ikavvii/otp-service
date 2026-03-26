@@ -1,0 +1,18 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: otp-mysql-service
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: otp_db
+      MYSQL_USER: otp_user
+      MYSQL_PASSWORD: otp_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
